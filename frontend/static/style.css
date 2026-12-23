@@ -1,0 +1,72 @@
+/* Pink professional theme */
+:root {
+  --pink: #d63384;
+  --pink-dark: #a61e63;
+  --pink-soft: #fde7f1;
+  --bg: #fff5f9;
+  --line: #f3d3e2;
+  --text: #3b1a2c;
+  --muted: #8a6677;
+  --green: #1d7a46;
+  --red: #c0262d;
+  --amber: #a15c00;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); }
+header { display: flex; justify-content: space-between; align-items: center; padding: 14px 32px;
+         background: linear-gradient(90deg, var(--pink-dark), var(--pink)); color: white;
+         box-shadow: 0 2px 10px rgba(166, 30, 99, 0.25); }
+.brand { font-weight: 700; font-size: 18px; letter-spacing: 0.3px; }
+.user { display: flex; align-items: center; gap: 10px; }
+.role-tag { background: rgba(255,255,255,0.22); padding: 3px 10px; border-radius: 20px; font-size: 12px; text-transform: capitalize; }
+.logout { color: var(--pink-dark); background: white; padding: 6px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; }
+main { max-width: 1050px; margin: auto; padding: 28px 24px 60px; }
+h1 { color: var(--pink-dark); margin: 0 0 18px; font-size: 26px; }
+h2 { font-size: 18px; margin: 28px 0 10px; color: var(--pink-dark); }
+.card h2 { margin-top: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.card { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+        display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 14px rgba(214, 51, 132, 0.07); }
+label { font-size: 14px; font-weight: 600; display: flex; flex-direction: column; gap: 5px; }
+input, select { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; width: 100%; background: white; }
+input:focus, select:focus { outline: 2px solid var(--pink); border-color: transparent; }
+button { font: inherit; font-weight: 600; padding: 10px 14px; border: none; border-radius: 9px; width: 100%;
+         background: var(--pink); color: white; cursor: pointer; margin-top: 4px; }
+button:hover { background: var(--pink-dark); }
+.bar { display: flex; gap: 10px; margin-bottom: 14px; align-items: center; }
+.bar > * { width: auto; margin: 0; }
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden;
+        margin: 8px 0 22px; display: block; overflow-x: auto; box-shadow: 0 4px 14px rgba(214, 51, 132, 0.07); }
+th { background: var(--pink-soft); color: var(--pink-dark); font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; }
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: none; }
+.ok { color: var(--green); font-weight: 700; }
+.bad { color: var(--red); font-weight: 700; }
+.note { background: var(--pink-soft); border-left: 5px solid var(--pink); padding: 12px 14px; border-radius: 8px; }
+.big { font-size: 38px; margin: 0; font-weight: 700; }
+.muted { color: var(--muted); margin: 0; font-size: 14px; }
+.badge { padding: 3px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+.badge.P { background: #e3f6ec; color: var(--green); }
+.badge.A { background: #fde8e9; color: var(--red); }
+.badge.L { background: #fff1d6; color: var(--amber); }
+form.inline { display: flex; gap: 6px; margin: 0; }
+form.inline select { width: auto; padding: 6px 8px; }
+.btn-small { width: auto; padding: 7px 14px; margin: 0; font-size: 14px; }
+.btn-danger { background: var(--red); }
+.btn-danger:hover { background: #8f1a20; }
+/* Login page */
+.auth-wrap { min-height: 75vh; display: flex; align-items: center; justify-content: center; }
+.auth-card { width: 100%; max-width: 400px; padding: 32px 28px; text-align: left; }
+.auth-card h2 { margin: 0; font-size: 24px; text-align: center; }
+.auth-card .muted { text-align: center; margin-bottom: 8px; }
+.auth-logo { font-size: 42px; text-align: center; }
+.err-box { background: #fde8e9; color: var(--red); padding: 10px; border-radius: 8px; margin: 0; font-size: 14px; }
+/* Extra: password features */
+.ok-box { background: #e3f6ec; color: var(--green); padding: 10px; border-radius: 8px; margin: 0; font-size: 14px; }
+.back-link { text-align: center; color: var(--pink-dark); font-weight: 600; text-decoration: none; }
+.hint { text-align: center; }
+.link { color: white; text-decoration: underline; font-size: 14px; }
+.role-pill { background: var(--pink-soft); color: var(--pink-dark); padding: 3px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; text-transform: capitalize; }
+form.inline input { width: auto; padding: 6px 8px; }
+.temp-box { background: #fff8e1; border: 2px dashed var(--pink); border-radius: 12px; padding: 16px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 6px; }
+.temp-code { font-family: Consolas, monospace; font-size: 26px; font-weight: 700; color: var(--pink-dark); letter-spacing: 2px; }

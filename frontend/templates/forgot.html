@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% set title = 'Forgot password' %}
+{% block heading %}{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <form method="post" class="card auth-card">
+    <div class="auth-logo">🔒</div>
+    <h2>Forgot password?</h2>
+    <p class="muted">Enter your email. A reset request will be sent to the admin, who will give you a temporary password.</p>
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Email <input type="email" name="email" placeholder="you@uni.edu" required></label>
+    {% if message %}<p class="ok-box">{{ message }}</p>{% endif %}
+    <button>Send request to admin</button>
+    <a class="back-link" href="/login">Back to sign in</a>
+  </form>
+</div>
+{% endblock %}

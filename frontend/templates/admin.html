@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% set title = 'Admin panel' %}
+{% block content %}
+{% if temp %}
+<div class="temp-box">
+  <b>Temporary password for {{ temp_user }}:</b>
+  <span class="temp-code">{{ temp }}</span>
+  <span class="muted">Shown only once. Give it to the user, they must change it after login.</span>
+</div>
+{% endif %}
+
+<div class="grid">
+  <form method="post" class="card">
+    <h2>Add user</h2>
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="add_user">
+    <input name="name" placeholder="Full name" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="password" type="password" placeholder="Password (min 8)" required>
+    <input name="phone" placeholder="Phone (saved encrypted)">
+    <select name="role"><option value="student">Student</option><option value="teacher">Teacher</option></select>
+    <button>Add user</button>
+  </form>
+
+  <form method="post" class="card">
+    <h2>Add course</h2>
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="add_course">
+    <input name="code" placeholder="Code e.g. CS-401" required>
+    <input name="title" placeholder="Course title" required>
+    <select name="teacher">{% for t in teachers %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select>
+    {% if not teachers %}<p class="bad">Add a teacher first (Add user, role: Teacher).</p>{% endif %}
+    <button>Add course</button>
+  </form>
+
+  <form method="post" class="card">
+    <h2>Enroll student</h2>
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="enroll">
+    <select name="student">{% for s in students %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select>
+    <select name="course">{% for c in courses %}<option value="{{ c.id }}">{{ c.code }}</option>{% endfor %}</select>
+    {% if not students or not courses %}<p class="bad">Add at least one student and one course first.</p>{% endif %}
+    <button>Enroll</button>
+  </form>
+</div>
+
+<h2>Manage users (update details / reset password)</h2>
+<table>
+  <tr><th>Role</th><th>Name and email (editable)</th><th>Phone</th><th>Password</th></tr>
+  {% for u in all_users %}
+  <tr>
+    <td><span class="role-pill">{{ u.role }}</span>
+        {% if u.requested %}<br><span class="badge L">Reset requested</span>{% endif %}</td>
+    <td>
+      <form method="post" class="inline">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="update_user">
+        <input type="hidden" name="user_id" value="{{ u.id }}">
+        <input name="name" value="{{ u.name }}" required>
+        <input name="email" type="email" value="{{ u.email }}" required>
+        <button class="btn-small">Save</button>
+      </form>
+    </td>
+    <td>{{ decrypt(u.phone_enc) }}</td>
+    <td>
+      <form method="post" class="inline" onsubmit="return confirm('Reset password for this user?');">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="reset_password">
+        <input type="hidden" name="user_id" value="{{ u.id }}">
+        <button class="btn-small btn-danger">Reset password</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">No teachers or students yet.</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Integrity check</h2>
+<table>
+  <tr><th>Record</th><th>Student</th><th>Date</th><th>Status</th><th>Result</th></tr>
+  {% for r, ok in checks %}
+  <tr><td>#{{ r.id }}</td><td>{{ r.name }}</td><td>{{ r.att_date }}</td><td>{{ r.status }}</td>
+      <td class="{{ 'ok' if ok else 'bad' }}">{{ 'Valid' if ok else 'Tampered' }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Audit log (latest 50)</h2>
+<table>
+  <tr><th>Time</th><th>User</th><th>Action</th><th>Details</th><th>IP</th></tr>
+  {% for l in logs %}
+  <tr><td>{{ l.created_at }}</td><td>{{ l.user_id }}</td><td>{{ l.action }}</td><td>{{ l.details }}</td><td>{{ l.ip }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

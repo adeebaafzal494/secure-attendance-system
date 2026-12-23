@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% set title = 'My attendance' %}
+{% block content %}
+<div class="grid">
+  {% for code, s in summary.items() %}
+  {% set percent = (s.present * 100 // s.total) %}
+  <div class="card">
+    <h2>{{ code }}</h2>
+    <p class="big {{ 'bad' if percent < 75 else 'ok' }}">{{ percent }}%</p>
+    <p>{{ s.present }} of {{ s.total }} classes{{ ' (below 75%)' if percent < 75 }}</p>
+  </div>
+  {% endfor %}
+</div>
+<table>
+  <tr><th>Date</th><th>Course</th><th>Status</th></tr>
+  {% for r in rows %}
+    <tr><td>{{ r.att_date }}</td><td>{{ r.code }} {{ r.title }}</td><td><span class="badge {{ r.status }}">{{ {'P':'Present','A':'Absent','L':'Leave'}[r.status] }}</span></td></tr>
+  {% else %}
+  <tr><td colspan="3">No attendance yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

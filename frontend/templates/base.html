@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} | Attendance System</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">🌸 Attendance System</div>
+    {% if session.user_id %}
+      <div class="user">
+        <span class="role-tag">{{ session.role }}</span> {{ session.name }}
+        <a class="link" href="/change-password">Change password</a>
+        <a class="logout" href="/logout">Log out</a>
+      </div>
+    {% endif %}
+  </header>
+  <main>
+    {% block heading %}<h1>{{ title }}</h1>{% endblock %}
+    {% if message %}<p class="note">{{ message }}</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

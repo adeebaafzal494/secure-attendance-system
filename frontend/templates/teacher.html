@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% set title = 'Mark attendance' %}
+{% block content %}
+<form class="bar">
+  <select name="course">
+    {% for c in courses %}<option value="{{ c.id }}" {{ 'selected' if c.id == course_id }}>{{ c.code }} {{ c.title }}</option>{% endfor %}
+  </select>
+  <input type="date" name="date" value="{{ date }}">
+  <button>Open register</button>
+</form>
+
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input type="hidden" name="course" value="{{ course_id }}">
+  <input type="hidden" name="date" value="{{ date }}">
+  <table>
+    <tr><th>Student</th><th>Present</th><th>Absent</th><th>Leave</th></tr>
+    {% for s in students %}
+    <tr><td>{{ s.name }}</td>
+      {% for option in ['P', 'A', 'L'] %}
+      <td><input type="radio" name="s_{{ s.id }}" value="{{ option }}" {{ 'checked' if (s.status or 'P') == option }}></td>
+      {% endfor %}
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No students in this course yet.</td></tr>
+    {% endfor %}
+  </table>
+  <button>Save attendance</button>
+</form>
+
+<h2>Saved records</h2>
+<table>
+  <tr><th>Date</th><th>Student</th><th>Status</th><th>Update</th><th>Delete</th></tr>
+  {% for r in records %}
+  <tr>
+    <td>{{ r.att_date }}</td><td>{{ r.name }}</td>
+    <td><span class="badge {{ r.status }}">{{ {'P':'Present','A':'Absent','L':'Leave'}[r.status] }}</span></td>
+    <td>
+      <form method="post" action="/teacher/update" class="inline">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <input type="hidden" name="record_id" value="{{ r.id }}">
+        <select name="status">
+          {% for o, label in [('P','Present'),('A','Absent'),('L','Leave')] %}
+          <option value="{{ o }}" {{ 'selected' if r.status == o }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn-small">Update</button>
+      </form>
+    </td>
+    <td>
+      <form method="post" action="/teacher/delete" class="inline" onsubmit="return confirm('Delete this record?');">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <input type="hidden" name="record_id" value="{{ r.id }}">
+        <button class="btn-small btn-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">No saved records yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
